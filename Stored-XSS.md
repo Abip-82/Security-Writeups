@@ -4,7 +4,7 @@ Target : class.nims.com.np
 Severity : High
 
 ## TL;DR
-Found a stored xss vulnerability ona university's student management portal's file upload functionality which let any student upload a public file containing executable javascript. It was confirmed as high-severity vulnerability and fixed within 24 hours. This writeup covers what stored XSS is, how I found it and confirmed it.
+Found a stored xss vulnerability on a university's student management portal's file upload functionality which let any student upload a public file containing executable javascript. It was confirmed as high-severity vulnerability and fixed within 24 hours. This writeup covers what stored XSS is, how I found it and confirmed it.
 
 ## What is a stored XSS? what even is an XSS??
 Cross-site scripting (XSS) is a web security vulnerability that lets attackers inject malicious code—usually JavaScript—into a trusted website viewed by other users. Because the victim's browser treats the injected script as legitimate code from the site, it can steal session cookies, capture data, or perform actions as the user. XSS occurs when an application includes untrusted user input in web page output without proper validation, encoding, or sanitization. Mainly there are 3 types, being reflected xss, stored xss and dom based xss. Stored xss is when the attacker saves the malicious script in the site's database (such as a comment or profile field), and it runs whenever users view the affected page.
