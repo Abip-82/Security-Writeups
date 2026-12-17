@@ -1,4 +1,4 @@
-# Pre-Account Takeover via OAuth + Persistent session on target.com
+# Pre-Account Takeover via OAuth + Persistent session + Complete takeover afterwards on target.com
 
 Status: Fixed 
 Target: Redacted.com  
@@ -6,7 +6,7 @@ Severity: High (P2)
 
 ## TL;DR
 
-Found a pre-account takeover vulnerability on target.com involving improper OAuth account linking and the application's failure to verify email ownership during account registration. An attacker can pre-register an account using someone else's email address and an attacker-controlled password. When the legitimate owner later signs in using Google OAuth, the application links their Google identity to the attacker's already existing account instead of properly handling the conflict. The most interesting part is that the attacker's original authenticated session remains valid even after the victim successfully signs in. This effectively allows both parties to access the same account simultaneously, with the attacker retaining persistent access without the victim necessarily knowing about it. This writeup covers how the issue works, how I found it, its impact and other details.
+Found a pre-account takeover vulnerability on target.com involving improper OAuth account linking and the application's failure to verify email ownership during account registration. An attacker can pre-register an account using someone else's email address and an attacker-controlled password. When the legitimate owner later signs in using Google OAuth, the application links their Google identity to the attacker's already existing account instead of properly handling the conflict. The most interesting part is that the attacker's original authenticated session remains valid even after the victim successfully signs in. This effectively allows both parties to access the same account simultaneously, with the attacker retaining persistent access without the victim necessarily knowing about it. This writeup covers how the issue works, how I found it, and how I chained it with insecure email change to achieve complete account takeover along with its impact and other details.
 
 ## Background
 
@@ -49,6 +49,7 @@ The issue can be reproduced using two separate browser sessions:
 6. Switch back to the attacker's original browser session and refresh the page or access an authenticated endpoint.
 7. Notice that the attacker's session is STILL VALID. The attacker can continue accessing the same account and its authenticated functionalities.
 8. Even after the victim completes email verification, the attacker's existing session remains active.
+9. Now it is just a waiting game for attacker. When ever the attacker wants, for example, if victim purchases a subscription, attacker could just change victim email to attacker controlled email and lock victim out of his own account completely. This is because the email changing feature did not impose proper verification like confirming the change via verification codes or link sent to the victim inbox.
 
 ## Impact
 
@@ -79,6 +80,7 @@ Writeup published: December 14, 2026
 3. Ensure that email ownership and OAuth identity verification are properly validated before linking accounts.
 4. Invalidate existing sessions or require appropriate account-recovery procedures when resolving an account ownership conflict.
 5. Notify users when a new OAuth identity is linked to their account and provide a mechanism to review and revoke linked authentication methods.
+6. Additionally, impose proper verification to sensitive changes like email address change via verification codes or links sent to inbox of account owner.
 
 ## Lessons / Takeaways
 
