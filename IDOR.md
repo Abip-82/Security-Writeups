@@ -16,9 +16,11 @@ I am also a CS student and I was normally browsing the site, not looking for bug
 
 # Proof of concept:
 I have attached a few screenshot here as proof:
-<img width="1117" height="797" alt="Screenshot 2026-09-07 175511" src="https://github.com/user-attachments/assets/06006b85-33e3-43db-b63c-bd0c9fa3adea" />
-<img width="1041" height="76" alt="Screenshot 2026-09-07 175338" src="https://github.com/user-attachments/assets/eff37422-6ecc-459c-a327-acf9c578c35f" />
-<img width="507" height="196" alt="Screenshot 2026-09-07 175225" src="https://github.com/user-attachments/assets/f65d5441-c3be-4ba8-8776-fef551ce9620" />
+
+<img width="507" height="196" alt="4" src="https://github.com/user-attachments/assets/48133307-c33f-440a-9ea4-1031af4fca4e" />
+<img width="1041" height="76" alt="3" src="https://github.com/user-attachments/assets/a3fdd5df-b09d-436c-9981-1d174a771898" />
+<img width="1117" height="743" alt="1" src="https://github.com/user-attachments/assets/4f1e3524-12d3-4c3f-b4d5-ac7eadd7ab32" />
+
 
 # Impact
 1)An attacker is able to access other users' quiz information, including user's name, test reports, selected answers, correct/incorrect answers, total score, unattempted questions and other information in the reports page. This issue allows unauthorized access to multiple user's quiz reports.
