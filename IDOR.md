@@ -1,13 +1,13 @@
-# IDOR-Vulnerability-in-HamroCSIT
+# IDOR-Vulnerability-Writeup
 
 Status: Fixed
-Reported To : info@hamrocsit.com
+Reported To : info@redacted.com
 
 # TL;DR
 I found a IDOR vulnerability that allowed any unauthorized user to view other user's private information like their quiz reports, results, question answered/unanswered/what they answered, names and other information. I reported them and the issue was fixed. This writeup covers what IDOR are in general, how I found one and its impacts.
 
 # Summary
-Hamrocsit is an educational platform aimed to assist CS students of Nepal. It has its own various functionalities and among which is mock tests and quizes for entrance exams. A user can modify the identifier in the quiz report URL/request and access quiz reports belonging to other users without proper authorization. An attacker may be able to access other users' quiz information, including user's name, test reports, selected answers, correct/incorrect answers, total score, unattempted questions and other information in the reports page. This issue allows unauthorized access to multiple user's quiz reports.
+Redacted.com is an educational platform aimed to assist CS students of Nepal. It has its own various functionalities and among which is mock tests and quizes for entrance exams. A user can modify the identifier in the quiz report URL/request and access quiz reports belonging to other users without proper authorization. An attacker may be able to access other users' quiz information, including user's name, test reports, selected answers, correct/incorrect answers, total score, unattempted questions and other information in the reports page. This issue allows unauthorized access to multiple user's quiz reports.
 
 IDOR stands for Insecure Direct Object Reference, which is a common security flaw in web applications and application programming interfaces (APIs). It happens when an app uses an identifier supplied by a user like a database ID, order number, or file name—to directly access an internal object without checking if that user has permission to see it or in some cases, modify it.
 
